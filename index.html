@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinalove - Mexican Food Menu</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Playfair Display font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for main typography */
+        body {
+            /* KEY CHANGE: Blue background color */
+            background-color: #5187c4; 
+            font-family: 'Playfair Display', serif;
+            color: #1a1a1a; /* Dark text color for contrast with the light background */
+            scroll-behavior: smooth;
+        }
+        /* Styles for Mexican-themed titles */
+        .mexican-title {
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #FFC300; /* Gold/Yellow accent */
+            letter-spacing: 0.1em;
+        }
+        /* Styles for menu divider line */
+        .menu-divider {
+            height: 2px;
+            /* Gradient uses the blue background color at the ends */
+            background: linear-gradient(to right, #5187c4, #D93617, #FFC300, #D93617, #5187c4);
+            margin: 4rem 0;
+            border: none;
+        }
+        /* Style for the Ingredients button */
+        .ingredient-btn {
+            background-color: #D93617; /* Mexican Red */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .ingredient-btn:hover {
+            background-color: #c42f15;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        /* Class for the promotion image container */
+        .promo-slide {
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            min-height: 300px;
+        }
+
+        /* Utility to truncate text after two lines (to ensure consistent card height) */
+        .line-clamp-2 {
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR (HEADER) -->
+    <!-- Dark background for contrast -->
+    <header class="sticky top-0 z-50 bg-[#1a1a1a] bg-opacity-95 shadow-lg border-b border-gray-800">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo and Main Button -->
+                <div class="flex items-center space-x-4">
+                    <!-- Back to Home Button (Arrow) -->
+                    <a id="back-home-button" href="HOME_LINK_PLACEHOLDER" 
+                       class="p-2 rounded-lg text-[#FFC300] hover:bg-gray-800 focus:outline-none transition-colors duration-200" 
+                       title="Back to Home Page">
+                        <i data-lucide="arrow-left" class="w-6 h-6"></i>
+                    </a>
+
+                    <a id="home-button" href="HOME_LINK_PLACEHOLDER" class="text-3xl font-bold mexican-title transition-colors duration-300 hover:text-[#D93617]">
+                        Sinalove
+                    </a>
+                    
+                    <!-- *** PLACE YOUR ACTUAL HOME PAGE LINK HERE *** -->
+                    <script>
+                        const homeLinkUrl = "https://www.tupaginaweb.com/inicio"; // Replace with actual link
+                        
+                        // Both the logo and the new arrow button will point to the main page.
+                        document.getElementById('home-button').href = homeLinkUrl;
+                        document.getElementById('back-home-button').href = homeLinkUrl;
+                    </script>
+                </div>
+
+                <!-- Hamburger Menu Button (Mobile) -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="p-2 rounded-lg text-[#FFC300] hover:bg-gray-800 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Menu (Desktop) -->
+                <div class="hidden md:flex space-x-6 text-lg text-white">
+                    <a href="#appetizers" class="hover:text-[#FFC300] transition-colors duration-200">Appetizers</a>
+                    <a href="#specials" class="hover:text-[#FFC300] transition-colors duration-200">Specials</a>
+                    <a href="#tacos" class="hover:text-[#FFC300] transition-colors duration-200">Tacos</a>
+                    <a href="#seafood" class="hover:text-[#FFC300] transition-colors duration-200">Seafood</a>
+                    <a href="#sushi" class="hover:text-[#FFC300] transition-colors duration-200">Sushi</a>
+                    <a href="#drinks" class="hover:text-[#FFC300] transition-colors duration-200">Drinks</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dropdown Menu (Mobile) -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-[#1a1a1a] z-40 p-6 pt-20">
+        <button id="close-menu" class="absolute top-4 right-4 p-2 rounded-lg text-[#FFC300] hover:bg-gray-800 focus:outline-none">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="flex flex-col space-y-4 text-2xl text-white">
+            <a href="#appetizers" class="block py-2 border-b border-gray-800 hover:text-[#FFC300]">Appetizers</a>
+            <a href="#specials" class="block py-2 border-b border-gray-800 hover:text-[#FFC300]">Specials</a>
+            <a href="#tacos" class="block py-2 border-b border-gray-800 hover:text-[#FFC300]">Tacos</a>
+            <a href="#seafood" class="block py-2 border-b border-gray-800 hover:text-[#FFC300]">Seafood</a>
+            <a href="#sushi" class="block py-2 border-b border-gray-800 hover:text-[#FFC300]">Sushi</a>
+            <a href="#drinks" class="block py-2 hover:text-[#FFC300]">Drinks</a>
+        </div>
+    </div>
+
+    <!-- PROMOTION IMAGE CAROUSEL -->
+    <section id="promo-carousel" class="relative overflow-hidden mb-16 shadow-2xl">
+        <div id="slides-container" class="flex transition-transform duration-700 ease-in-out">
+            <!-- SLIDE 1 (Text overlay removed) -->
+            <div class="promo-slide min-w-full flex items-center justify-center bg-gray-800" style="background-image: url('https://placehold.co/1200x600/D93617/FFFFFF?text=Promotional+Dish+1');">
+                <!-- Content removed -->
+            </div>
+            <!-- SLIDE 2 (Text overlay removed) -->
+            <div class="promo-slide min-w-full flex items-center justify-center bg-gray-800" style="background-image: url('https://placehold.co/1200x600/FFC300/1a1a1a?text=Promotional+Dish+2');">
+                <!-- Content removed -->
+            </div>
+            <!-- SLIDE 3 (Text overlay removed) -->
+            <div class="promo-slide min-w-full flex items-center justify-center bg-gray-800" style="background-image: url('https://placehold.co/1200x600/1a1a1a/D93617?text=Promotional+Dish+3');">
+                <!-- Content removed -->
+            </div>
+        </div>
+        
+        <!-- *** PLACE YOUR ACTUAL 3 PROMO PHOTO LINKS HERE *** -->
+        <script>
+            const promoImages = [
+                'PROMO_IMAGE_1_PLACEHOLDER',
+                'PROMO_IMAGE_2_PLACEHOLDER',
+                'PROMO_IMAGE_3_PLACEHOLDER'
+            ];
+            // If not changed, use placeholders
+            if (promoImages[0] === 'PROMO_IMAGE_1_PLACEHOLDER') {
+                promoImages[0] = "https://placehold.co/1200x600/D93617/FFFFFF?text=Promotional+Dish+1";
+                promoImages[1] = "https://placehold.co/1200x600/FFC300/1a1a1a?text=Promotional+Dish+2";
+                promoImages[2] = "https://placehold.co/1200x600/1a1a1a/D93617?text=Promotional+Dish+3";
+            }
+            const slides = document.getElementById('slides-container').children;
+            for(let i = 0; i < slides.length; i++) {
+                slides[i].style.backgroundImage = `url('${promoImages[i]}')`;
+            }
+        </script>
+    </section>
+
+    <!-- MAIN MENU CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- MAIN MENU TITLE -->
+        <h1 class="text-5xl md:text-7xl font-bold text-center mb-16 mexican-title border-b-4 border-[#D93617] pb-4">
+            The Sinalove Menu
+        </h1>
+
+        <!-- CONTAINER WHERE MENU WILL BE RENDERED -->
+        <div id="menu-container">
+            <!-- Menu content will be inserted here with JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- INGREDIENTS MODAL -->
+    <!-- Dark background to ensure legibility over the blue background -->
+    <div id="ingredient-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50 items-center justify-center p-4" onclick="closeModal()">
+        <div id="modal-content" class="bg-[#1a1a1a] border-4 border-[#FFC300] rounded-2xl p-6 w-full max-w-md mx-auto shadow-2xl transition-transform duration-300 transform scale-95" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                <h3 id="modal-dish-name" class="text-3xl font-bold mexican-title"></h3>
+                <button onclick="closeModal()" class="text-[#FFC300] hover:text-white transition-colors duration-200">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            <h4 class="text-xl font-semibold mb-3 text-[#D93617]">Main Ingredients:</h4>
+            <p id="modal-ingredients" class="text-gray-200 leading-relaxed italic"></p>
+        </div>
+    </div>
+
+
+    <!-- DATA AND LOGIC SCRIPT -->
+    <script type="module">
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Firebase configuration (mandatory global variables)
+        // Although Firestore is not used for this static menu, mandatory variables are included:
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const authToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        console.log(`App ID: ${appId}, Firebase Config Loaded: ${Object.keys(firebaseConfig).length > 0}`);
+
+        /* --- MENU DATA LOGIC --- */
+
+        // Function to generate a random dish name and its ingredients
+        function generatePlaceholderItem(type, index) {
+            const names = {
+                Appetizers: ["Supreme Guacamole", "Culiacán Melted Cheese", "Seafood Nachos", "Salsa Macha with Tostadas", "Sinaloense Stuffed Chiles"],
+                Specials: ["Ribeye al Pastor", "Duck Enchiladas", "Smoked Beef Birria", "Lobster Churros", "Grandma's Black Mole", "Golden Chile en Nogada", "Tropical Cochinita Pibil"],
+                Tacos: ["Governor Taco", "Smoked Marlin Taco", "Ensenada Shrimp Taco", "Michoacán Style Carnitas Taco", "Skirt Steak and Chorizo Taco", "Premium Suadero Taco", "Zarandeado Fish Taco", "Crispy Octopus Taco", "Classic Pastor Taco", "Grilled Vegetable Taco"],
+                Seafood: ["Mango and Habanero Ceviche", "Classic Green Aguachile", "Marinated Tuna Tostada", "Mazatlán Style Fried Mojarra", "Garlic Mojo Shrimp", "Levante Seafood Soup", "Grilled Octopus", "Breaded Fish Fillet", "Hamachi Tiradito", "Oysters on the Half Shell (6pcs)", "Shrimp Cocktail", "Veracruz Style Fish", "Shrimp and Bacon Skewers"],
+                Sushi: ["Spicy Tuna Roll", "Special Sake Roll", "Ebi Tempura Roll", "Deluxe California Roll", "Tuna Tartare Nigiri (2pcs)", "Smoked Unagi Roll", "Pacific Philly Roll", "Seafood Rainbow Roll", "Sky, Sea, and Land Roll"],
+                VeganSushi: ["Avocado and Cucumber Roll", "Tempura Veggie Roll", "Jackfruit Roll with Tamarind Sauce"],
+                Drinks: ["Horchata Fresh Water", "Classic Margarita (with tequila)", "Sinaloense Craft Beer", "Tamarind Soda"]
+            };
+
+            const randomName = names[type][index % names[type].length];
+            
+            const isDrink = type === 'Drinks';
+
+            let ingredients = "";
+            if (!isDrink) {
+                ingredients = `**Base:** Corn or flour tortilla, rice or Nori seaweed. **Protein:** ${randomName.split(' ')[2] || 'Meat'} (beef, fish, or seafood). **Sauces:** Chile de árbol, sour cream, cilantro, and purple onion. **Special Touches:** Avocado, lime, and a touch of Cotija cheese.`;
+            } else {
+                ingredients = "Water, natural fruit (or distilled alcohol), sweetener, and ice. Ask about the preparation of the day.";
+            }
+
+            return {
+                id: `${type.toLowerCase().replace(/\s/g, '-')}-${index + 1}`,
+                name: randomName,
+                description: `A unique flavor explosion of ${randomName.toLowerCase()}. You have to try it!`,
+                price: (Math.random() * (25 - 8) + 8).toFixed(2), // Price between 8 and 25
+                imagePlaceholder: `DISH_IMAGE_PLACEHOLDER_${type.toUpperCase()}_${index + 1}`, // Specific placeholder
+                type: type,
+                ingredients: ingredients,
+                isDrink: isDrink
+            };
+        }
+
+        // Generate the complete menu data
+        function generateMenuData() {
+            const data = {
+                Appetizers: 5,
+                Specials: 7,
+                Tacos: 10,
+                Seafood: 13,
+                Sushi: 9, // Regular Sushi
+                VeganSushi: 3, // Vegan Sushi (sub-section)
+                Drinks: 4
+            };
+
+            const menu = {};
+            let globalIndex = 0;
+            for (const section in data) {
+                menu[section] = [];
+                for (let i = 0; i < data[section]; i++) {
+                    menu[section].push(generatePlaceholderItem(section, i));
+                    globalIndex++;
+                }
+            }
+            return menu;
+        }
+
+        const menuData = generateMenuData();
+
+        /* --- MENU RENDERING LOGIC --- */
+
+        function createDishCard(item) {
+            const isDrink = item.isDrink;
+            const imageSrc = item.imagePlaceholder.startsWith('DISH_IMAGE_PLACEHOLDER') 
+                ? `https://placehold.co/400x300/1a1a1a/D93617?text=Photo+${item.name.replace(/\s/g, '+')}` // Default placeholder
+                : item.imagePlaceholder; // Actual photo URL
+
+            return `
+                <!-- Card for 2 columns on mobile -->
+                <div class="bg-[#242424] p-3 rounded-xl shadow-lg border border-[#D93617] transform transition duration-300 hover:shadow-2xl hover:border-[#FFC300] flex flex-col space-y-2 text-white">
+                    <!-- Image Section (Vertical Stack) -->
+                    <div class="flex-shrink-0">
+                        <!-- *** PLACE THE ACTUAL PHOTO LINK FOR ${item.name} HERE *** -->
+                        <img src="${imageSrc}" onerror="this.src='https://placehold.co/400x300/1a1a1a/D93617?text=Photo+Not+Available';" alt="${item.name}" class="w-full h-32 object-cover rounded-xl shadow-sm border border-[#FFC300]">
+                    </div>
+                    
+                    <!-- Description and Details Section -->
+                    <div class="flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <!-- Enhanced dish/price text -->
+                                <h4 class="text-base font-bold text-[#FFC300] leading-tight">${item.name}</h4>
+                                <span class="text-lg font-extrabold text-[#D93617] ml-1">$${item.price}</span>
+                            </div>
+                            <!-- Description truncated to 2 lines and enhanced text -->
+                            <p class="text-gray-400 text-xs italic line-clamp-2 mt-1">${item.description}</p>
+                        </div>
+
+                        ${!isDrink ? `
+                            <!-- More visible Ingredients Button -->
+                            <div class="mt-2 pt-2 border-t border-gray-700">
+                                <button onclick="openModal('${item.name}', \`${item.ingredients}\`)" 
+                                    class="ingredient-btn flex items-center justify-center space-x-1 px-2 py-1 text-sm text-white font-semibold rounded-lg w-full">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                    <span>View Ingredients</span>
+                                </button>
+                            </div>
+                        ` : `
+                            <div class="mt-2 pt-2 border-t border-gray-700">
+                                <span class="text-xs text-gray-500 italic">Refreshing Drink.</span>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let html = '';
+
+            for (const section in menuData) {
+                // Determine section title and anchor ID
+                let sectionTitle = section;
+                let sectionId = section.toLowerCase().replace(/\s/g, '-');
+                let itemsToRender = menuData[section];
+                
+                // Special handling for Vegan Sushi subsection (render inside Sushi section)
+                if (section === 'VeganSushi') {
+                    continue; // Skip, will be rendered inside 'Sushi'
+                }
+                
+                // Striking and Mexican-themed titles
+                let mexicanTitle;
+                switch (section) {
+                    case 'Appetizers':
+                        mexicanTitle = 'The Start of the Party! | Appetizers';
+                        break;
+                    case 'Specials':
+                        mexicanTitle = 'The Peak of Flavor | House Specials';
+                        break;
+                    case 'Tacos':
+                        mexicanTitle = 'The Heart of Mexico | Legendary Tacos';
+                        break;
+                    case 'Seafood':
+                        mexicanTitle = 'Coastal Flavor | Sea and Land';
+                        sectionId = 'seafood';
+                        break;
+                    case 'Sushi':
+                        mexicanTitle = 'Pacific Fusion | Sinaloense Sushi';
+                        
+                        // If it's the Sushi section, combine Regular and Vegan Sushi
+                        itemsToRender = itemsToRender.concat(menuData.VeganSushi || []);
+                        break;
+                    case 'Drinks':
+                        mexicanTitle = 'To Refresh the Soul | Drinks';
+                        break;
+                    default:
+                        mexicanTitle = section;
+                }
+
+                // Generate HTML for the section
+                html += `
+                    <section id="${sectionId}" class="pt-20 -mt-20"> 
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-center my-10 mexican-title">${mexicanTitle}</h2>
+                        
+                        ${section === 'Sushi' ? `
+                            <p class="text-center text-xl text-black mb-8 italic">A mix of Japanese tradition with the spicy and fresh touch of Sinaloa.</p>
+                        ` : ''}
+
+                        <!-- Grid: 2 columns (mobile), 3 (tablet), 4 (desktop) -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                            ${itemsToRender.map(createDishCard).join('')}
+                        </div>
+                    </section>
+                    
+                    ${section !== 'Drinks' ? '<hr class="menu-divider">' : ''}
+                `;
+            }
+            container.innerHTML = html;
+            // Re-initialize Lucide icons after inserting content
+            lucide.createIcons(); 
+        }
+
+        // --- CAROUSEL LOGIC ---
+
+        let currentSlide = 0;
+        const slides = document.getElementById('slides-container');
+        const totalSlides = slides.children.length;
+
+        function updateCarousel() {
+            const offset = -currentSlide * 100;
+            slides.style.transform = `translateX(${offset}%)`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        // Start automatic carousel
+        setInterval(nextSlide, 5000); 
+        updateCarousel(); // Show the first image
+
+        // --- MODAL (INGREDIENTS) LOGIC ---
+
+        const modal = document.getElementById('ingredient-modal');
+        const modalName = document.getElementById('modal-dish-name');
+        const modalIngredients = document.getElementById('modal-ingredients');
+
+        window.openModal = (dishName, ingredientsHtml) => {
+            modalName.textContent = dishName;
+            
+            // Replace line breaks and formatting for better display in the modal
+            const formattedIngredients = ingredientsHtml
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-[#FFC300]">$1</strong>') // Bold text to gold
+                .replace(/\\n/g, '<br>'); // Allow line breaks if used
+                
+            modalIngredients.innerHTML = formattedIngredients;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeModal = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        // --- HAMBURGER MENU LOGIC ---
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling on the body
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Call the menu rendering function when the script loads
+        renderMenu();
+
+    </script>
+</body>
+</html>
